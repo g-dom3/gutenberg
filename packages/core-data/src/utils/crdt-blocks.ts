@@ -9,7 +9,7 @@ import fastDeepEqual from 'fast-deep-equal/es6';
  */
 import { getBlockTypes } from '@wordpress/blocks';
 import { RichTextData } from '@wordpress/rich-text';
-import { Y } from '@wordpress/sync';
+import { Y, Delta } from '@wordpress/sync';
 
 /**
  * Internal dependencies
