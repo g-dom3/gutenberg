@@ -136,9 +136,7 @@ export function createSyncManager(): SyncManager {
 			} );
 		};
 
-		if ( syncConfig.supports?.undo ) {
-			undoManager.addToScope( recordMap );
-		}
+		undoManager.addToScope( recordMap );
 
 		const entityState: EntityState = {
 			handlers,
