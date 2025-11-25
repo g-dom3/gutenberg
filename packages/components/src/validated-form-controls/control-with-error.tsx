@@ -120,7 +120,8 @@ function UnforwardedControlWithError< C extends React.ReactElement >(
 	} );
 
 	useEffect( (): ReturnType< React.EffectCallback > => {
-		if ( ! isTouched ) {
+		// Allow processing if field is touched OR if force is explicitly set to true
+		if ( ! isTouched && ! customValidity?.force ) {
 			return;
 		}
 
@@ -178,6 +179,7 @@ function UnforwardedControlWithError< C extends React.ReactElement >(
 		isTouched,
 		customValidity?.type,
 		customValidity?.message,
+		customValidity?.force,
 		getValidityTarget,
 		previousCustomValidityType,
 	] );
